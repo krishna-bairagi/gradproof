@@ -1,0 +1,94 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gradproof"
+version = "0.1.0"
+description = "Differential metamorphic correctness & causal divergence localization engine for PyTorch ML training pipelines."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+    { name = "Krishna Bairagi" },
+]
+keywords = [
+    "pytorch",
+    "machine-learning",
+    "deep-learning",
+    "llm-training",
+    "numerical-correctness",
+    "metamorphic-testing",
+    "sequence-packing",
+    "gradient-accumulation",
+    "mlops",
+    "testing",
+    "devtools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "pydantic>=2.9.0",
+    "rich>=13.9.0",
+    "torch>=2.3.0",
+    "typer>=0.12.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.13.0",
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+gradproof = "gradproof.cli:main"
+gp = "gradproof.cli:main"
+
+[project.entry-points."pytest11"]
+gradproof = "gradproof.pytest_plugin"
+
+[project.urls]
+Homepage = "https://github.com/krishna-bairagi/gradproof"
+Repository = "https://github.com/krishna-bairagi/gradproof"
+Issues = "https://github.com/krishna-bairagi/gradproof/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gradproof"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.pytest_cache", "/.mypy_cache", "/.ruff_cache", "/dist"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+packages = ["gradproof"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
